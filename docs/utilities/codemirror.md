@@ -61,8 +61,7 @@ Prefer these requires over bundling your own copy of CodeMirror. Duplicate packa
 
 ```js
 const cm = acode.require("codemirror");
-const { EditorView } = cm.view;
-const { StateField } = cm.state;
+const { EditorState, StateField } = cm.state;
 
 const demoField = StateField.define({
   create() {
@@ -73,8 +72,7 @@ const demoField = StateField.define({
   },
 });
 
-// Plugins typically register language/theme extensions via
-// editorLanguages / editorThemes rather than patching the view directly.
-void demoField;
-void EditorView;
+const state = EditorState.create({
+  extensions: [demoField],
+});
 ```

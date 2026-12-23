@@ -33,7 +33,7 @@ Each instance exposes these methods:
 > Always call `destroy()` once the WebView is no longer required. Every instance holds a native WebView, so leaving instances alive leaks memory and keeps pages (and their scripts/timers/network activity) running in the background.
 
 > [!Note]
-> After an instance is destroyed (via `destroy()` or by the user closing a fullscreen WebView), calling any method on it throws `WebView has been destroyed`.
+> After an instance is destroyed (via `destroy()` or by the user closing a fullscreen WebView), methods that require its native WebView—including `destroy()`—throw `WebView has been destroyed`. Check `isDestroyed` before cleanup.
 
 ## Create
 
@@ -43,17 +43,29 @@ const view = await webview.create({
   mode: 'fullscreen',
   title: 'My Page',
 });
-await view.loadURL('https://example.com');
+try {
+  await view.loadURL('https://example.com');
+} finally {
+  if (!view.isDestroyed) await view.destroy();
+}
 
 // Hidden (headless) WebView running in the background
 const headless = await webview.create({ mode: 'hidden' });
-await headless.loadURL('https://example.com');
-const title = await headless.evaluate('document.title');
+try {
+  await headless.loadURL('https://example.com');
+  const title = await headless.evaluate('document.title');
+} finally {
+  if (!headless.isDestroyed) await headless.destroy();
+}
 
 // Fullscreen, but only shown when you call show()
 const deferred = await webview.create({ mode: 'fullscreen', visible: false });
-await deferred.loadURL('https://example.com');
-await deferred.show();
+try {
+  await deferred.loadURL('https://example.com');
+  await deferred.show();
+} finally {
+  if (!deferred.isDestroyed) await deferred.destroy();
+}
 ```
 
 ### WebViewOptions
@@ -71,7 +83,8 @@ Options accepted by `create()`:
 `create()` resolves to an instance object with:
 
 - `id`: Unique id (e.g. `wv_1a2b3c4d5e6f`).
-- Plus the instance methods listed in API Overview.
+- `isDestroyed`: Whether the instance has been destroyed or the user closed its fullscreen view.
+- The instance methods listed in API Overview.
 
 ## Manage
 

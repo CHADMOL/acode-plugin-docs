@@ -37,7 +37,7 @@ The dialog also includes a format toggle (HEX / RGB / HSL).
 
 ## Example
 
-```javascript:line-numbers{1,3}
+```javascript:line-numbers{1,4}
 const colorPicker = acode.require('colorPicker');
 
 try {

@@ -1,5 +1,5 @@
-CHADMOL
-lang: es-MX
+---
+lang: en-US
 title: Acode Plugins
 ---
 # Acode Plugins

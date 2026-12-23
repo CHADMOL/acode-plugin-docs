@@ -19,8 +19,8 @@ new EditorFile(filename, options)
 ```
 
 ::: info
-You can also use [`acode.newEditorFile(filename, options)`](../global-apis/acode.md#neweditorfilefilename-string-options-fileoptions-editorfile) as an alternative.
-Both methods are equivalent and accept & return the same parameters.
+You can also use [`acode.newEditorFile(filename, options)`](../global-apis/acode.md#neweditorfile-filename-string-options-fileoptions-void) as an alternative.
+Both methods accept the same parameters.
 :::
 
 ### Parameters
@@ -118,7 +118,7 @@ Saves the file to a new location.
 await file.saveAs();
 ```
 
-#### [remove(force = false, options = { ignorePinned = false, silentPinned = false })](#removeforce--false)
+#### remove(force = false, options = { ignorePinned: false, silentPinned: false })
 Removes and closes the file.
 
 ```js

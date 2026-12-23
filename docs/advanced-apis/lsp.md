@@ -551,7 +551,7 @@ function createRuntime(workerBaseUrl) {
         },
         hostHandlers: {
           async readFile(params) {
-            const fs = acode.require("fs")(String(params.uri ?? ""));
+            const fs = await acode.require("fs")(String(params.uri ?? ""));
             if (!fs) throw new Error(`No filesystem provider for ${params.uri}`);
             return String(await fs.readFile("utf-8"));
           },
@@ -653,7 +653,7 @@ Supported fields:
 - `languages`: Required non-empty language id array.
 - `enabled`: Defaults to `true`.
 - `useWorkspaceFolders`: Use one client per server and workspace folders. Useful for TypeScript and Rust.
-- `runtimes`: Optional preferred runtime provider ids for this server (for example `["web-worker"]` or a plugin runtime id).
+- `runtimes`: Optional runtime provider ids this server is restricted to (for example `["web-worker"]` or a plugin runtime id).
 - `command`: Executable used for the AXS bridge.
 - `args`: Arguments passed to `command`.
 - `transport`: Optional partial transport descriptor. Defaults to `{ kind: "websocket" }`.
@@ -815,7 +815,7 @@ const handle = lsp.workers.createTransport({
   },
   hostHandlers: {
     async readFile(params) {
-      const fs = acode.require("fs")(String(params.uri ?? ""));
+      const fs = await acode.require("fs")(String(params.uri ?? ""));
       return String(await fs.readFile("utf-8"));
     },
   },

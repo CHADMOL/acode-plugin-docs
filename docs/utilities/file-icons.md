@@ -3,7 +3,7 @@
 Use `acode.require("fileIcons")` to register an icon pack. Acode owns matching and rendering; a pack supplies assets and association maps. Users select the active pack in **Settings → App settings → Icon pack**.
 
 ::: info
-Available from **versionCode `1012`** (the next Acode release). Set `"minVersionCode": 1012` in `plugin.json` when your plugin depends on it.
+Available from **versionCode `1012`**. Set `"minVersionCode": 1012` in `plugin.json` when your plugin depends on it.
 :::
 
 ## Import

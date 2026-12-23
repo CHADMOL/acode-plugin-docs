@@ -3,7 +3,7 @@
 Acode exposes the same **static CodeMirror / Lezer highlighter** it uses for markdown previews, plugin pages, and LSP reference snippets. Plugins can highlight code without bundling a second highlighter, and the colors follow the user's editor theme.
 
 ::: info
-Available from **versionCode `1008`** (the next Acode release). Set `"minVersionCode": 1008` in `plugin.json` when your plugin depends on it.
+Available from **versionCode `1008`**. Set `"minVersionCode": 1008` in `plugin.json` when your plugin depends on it.
 :::
 
 ## Import

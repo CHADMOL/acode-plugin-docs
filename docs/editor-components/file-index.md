@@ -54,7 +54,7 @@ if (fileIndex.supports(workspaceUrl)) {
 
 ```js
 const fileIndex = acode.require("fileIndex");
-const addedFolder = acode.require("addedfolder");
+const addedFolder = window.addedFolder;
 
 const roots = addedFolder
   .filter((folder) => folder.listFiles && fileIndex.supports(folder.url))
@@ -290,7 +290,7 @@ fileList.on("add-file", (file) => {
 
 ```js
 const fileIndex = acode.require("fileIndex");
-const addedFolder = acode.require("addedfolder");
+const addedFolder = window.addedFolder;
 
 const roots = addedFolder
   .filter((f) => f.listFiles && fileIndex.supports(f.url))
@@ -318,7 +318,7 @@ Hybrid pattern (native roots + remote fallback):
 ```js
 const fileIndex = acode.require("fileIndex");
 const fileList = acode.require("fileList");
-const addedFolder = acode.require("addedfolder");
+const addedFolder = window.addedFolder;
 
 const nativeRoots = [];
 const remoteFiles = [];
