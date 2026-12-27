@@ -201,12 +201,24 @@ export default defineConfig({
 									link: "/docs/utilities/commands",
 								},
 								{
+									text: "CodeMirror packages",
+									link: "/docs/utilities/codemirror",
+								},
+								{
 									text: "Editor Languages",
 									link: "/docs/utilities/ace-modes",
 								},
 								{
 									text: "Editor Themes",
 									link: "/docs/utilities/editor-themes",
+								},
+								{
+									text: "File Icons",
+									link: "/docs/utilities/file-icons",
+								},
+								{
+									text: "Code Highlight",
+									link: "/docs/utilities/code-highlight",
 								},
 								{
 									text: "Encoding",
@@ -245,6 +257,10 @@ export default defineConfig({
 								{
 									text: "File List",
 									link: "/docs/editor-components/file-list",
+								},
+								{
+									text: "File Index",
+									link: "/docs/editor-components/file-index",
 								},
 								{
 									text: "Page",
@@ -327,6 +343,10 @@ export default defineConfig({
 								{
 									text: "Intent",
 									link: "/docs/advanced-apis/intent",
+								},
+								{
+									text: "WebView",
+									link: "/docs/advanced-apis/webview",
 								},
 							],
 						},
